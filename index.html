@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIOTS小麒</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --ink:#1c1f23;
+    --ink-2:#5b6270;
+    --ink-3:#8b929e;
+    --line:#e7e9ee;
+    --accent:#3b6ef0;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-weight:400;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+
+  /* ===== 顶部标题区（头像 + 标题） ===== */
+  .hero{
+    background:linear-gradient(135deg,#2f4fd8 0%,#5b8bf5 55%,#7fb0ff 100%);
+    color:#fff;
+    padding:64px 0 60px;
+  }
+  .hero-inner{
+    display:flex;
+    align-items:center;
+    gap:26px;
+  }
+  .avatar{
+    flex:0 0 auto;
+    width:96px;
+    height:96px;
+    border-radius:50%;
+    object-fit:cover;
+    object-position:56% 32%;
+    background:#fff;
+    border:3px solid rgba(255,255,255,.9);
+    box-shadow:0 10px 26px rgba(12,28,80,.28);
+  }
+  .hero-text{min-width:0;}
+  .hero .kicker{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    opacity:.9;
+    border:1px solid rgba(255,255,255,.45);
+    border-radius:999px;
+    padding:3px 13px;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(24px,3.6vw,36px);
+    font-weight:700;
+    line-height:1.35;
+    margin:0 0 10px;
+    letter-spacing:-.01em;
+  }
+  .hero p{
+    font-size:15px;
+    font-weight:300;
+    margin:0;
+    color:rgba(255,255,255,.9);
+  }
+
+  /* ===== 通用卡片 ===== */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px 34px;
+    margin-top:28px;
+  }
+  #viewHome > section:first-child .card{margin-top:-32px;}
+  h2{
+    font-size:20px;
+    font-weight:700;
+    margin:0 0 8px;
+    letter-spacing:-.01em;
+  }
+  h2::before{
+    content:"";
+    display:inline-block;
+    width:4px;height:18px;
+    background:var(--accent);
+    border-radius:2px;
+    margin-right:10px;
+    vertical-align:-2px;
+  }
+  .sub{color:var(--ink-2);font-size:14px;margin:0 0 20px;}
+  p{margin:0 0 14px;}
+  p:last-child{margin-bottom:0;}
+
+  /* ===== 文章列表：一块一块的卡片 ===== */
+  .posts{display:flex;flex-direction:column;gap:14px;}
+  .post{
+    display:block;
+    text-decoration:none;
+    color:inherit;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+    background:#fdfdff;
+    transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .post:hover{
+    transform:translateY(-3px);
+    border-color:#c9d8fb;
+    box-shadow:0 10px 26px rgba(28,31,35,.09);
+  }
+  .post-meta{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .tag{
+    font-size:12px;
+    color:var(--accent);
+    background:#eef2fb;
+    border-radius:999px;
+    padding:2px 10px;
+    line-height:1.7;
+  }
+  .post h3{
+    font-size:17px;
+    font-weight:500;
+    margin:0 0 6px;
+    line-height:1.55;
+  }
+  .post p{
+    font-size:14px;
+    color:var(--ink-2);
+    margin:0;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .more{
+    display:inline-block;
+    margin-top:10px;
+    font-size:13px;
+    color:var(--accent);
+  }
+  .post:hover .more{text-decoration:underline;}
+
+  /* ===== 社群交流条目 ===== */
+  .list{list-style:none;padding:0;margin:6px 0 0;}
+  .list li{
+    display:flex;
+    gap:14px;
+    padding:16px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .list li:last-child{border-bottom:0;padding-bottom:0;}
+  .num{
+    flex:0 0 26px;
+    height:26px;
+    border-radius:50%;
+    background:#eef2fb;
+    color:var(--accent);
+    font-size:13px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:4px;
+  }
+  .list strong{font-weight:500;display:block;word-break:break-all;}
+  .list span{font-size:14px;color:var(--ink-2);}
+
+  /* ===== 扫码图片区（页面最后） ===== */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:6px;
+  }
+  .item{
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    background:#fff;
+    transition:transform .22s ease, box-shadow .22s ease;
+  }
+  .item:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 28px rgba(28,31,35,.10);
+  }
+  .item .pic{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:300px;
+    padding:14px;
+    background:#fafbfc;
+    cursor:zoom-in;
+  }
+  .item .pic img{
+    max-width:100%;
+    max-height:100%;
+    width:auto;
+    height:auto;
+    display:block;
+    object-fit:contain;
+  }
+  .item .text{padding:12px 16px 16px;border-top:1px solid var(--line);}
+  .item h3{font-size:15px;font-weight:500;margin:0 0 2px;}
+  .item p{font-size:13px;color:var(--ink-2);margin:0;line-height:1.6;}
+
+  /* ===== 图片放大 ===== */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(14,18,26,.82);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:32px;
+    z-index:50;
+    cursor:zoom-out;
+  }
+  .lightbox.on{display:flex;}
+  .lightbox img{
+    max-width:min(560px,90vw);
+    max-height:86vh;
+    border-radius:10px;
+    background:#fff;
+    box-shadow:0 20px 60px rgba(0,0,0,.45);
+  }
+
+  /* ===== 文章详情 ===== */
+  .article{padding:36px 40px 40px;}
+  .back{
+    display:inline-block;
+    font-size:14px;
+    color:var(--ink-2);
+    text-decoration:none;
+    margin-bottom:18px;
+  }
+  .back:hover{color:var(--accent);}
+  .article h1{
+    font-size:clamp(22px,3.2vw,30px);
+    font-weight:700;
+    line-height:1.45;
+    margin:6px 0 22px;
+  }
+  .art-body h3{
+    font-size:17px;
+    font-weight:500;
+    margin:26px 0 8px;
+    color:#111418;
+  }
+  .art-body p{font-size:15.5px;color:#31363d;margin:0 0 16px;}
+  .art-body blockquote{
+    margin:22px 0;
+    padding:16px 20px;
+    background:#f4f7ff;
+    border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;
+    color:#33405c;
+    font-size:15px;
+  }
+  .art-body blockquote p{margin:0;color:inherit;}
+  .art-body ul{padding-left:20px;margin:0 0 16px;color:#31363d;font-size:15.5px;}
+  .art-body li{margin-bottom:6px;}
+  .art-foot{
+    margin-top:32px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+  }
+
+  /* ===== 页脚 ===== */
+  footer{
+    text-align:center;
+    color:var(--ink-3);
+    font-size:13px;
+    padding:40px 0 56px;
+  }
+
+  @media (max-width:600px){
+    .hero{padding:44px 0 44px;}
+    .hero-inner{gap:16px;align-items:flex-start;}
+    .avatar{width:68px;height:68px;border-width:2px;}
+    .card{padding:24px 20px;margin-top:20px;}
+    .wrap{padding:0 16px;}
+    .grid{grid-template-columns:1fr;}
+    .item .pic{height:250px;}
+    .article{padding:26px 20px 30px;}
+    .post{padding:16px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部标题区：左侧小头像 + 标题 ===== -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <img class="avatar" src="assets/avatar.jpg" alt="AIOTS 小麒頭像">
+    <div class="hero-text">
+      <span class="kicker">Hi, Welcome!</span>
+      <h1>嗨！歡迎來到AIOTS全球社區聯盟，我是小麒。</h1>
+      <p>Hi! Welcome to the AIOTS Global Alliance Community. I'm Xiao Qi.</p>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 首页视图 ===== -->
+<main class="wrap" id="viewHome">
+
+  <!-- 简介 -->
+  <section>
+    <div class="card">
+      <h2>AIOTS·小麒  簡介</h2>
+      <p class="sub">小麒是全球AI公鏈AIOT智能吉祥物 也是公链共同打造的联盟链智能链</p>
+      <p>智能時代無論大模型機器人無人低空時代智能物聯全球化都離不開算力存儲，AIOTS全球社區聯盟共同發起，專注共識賦能AIOT長期建設打底駐底；由商城生態交易社區及愛好交易人士自願組成，具公益性、學術性、非營利性的民間通證。</p>
+      <p>AIOTS共識用區塊鏈特性更透明、更安全、更持久，社區交易、贈予、購買、持有及加LP，都是對小麒鏈價值的愛心表現！</p>
+    </div>
+  </section>
+
+  <!-- 关于我们：点击标题进入详情 -->
+  <section id="articles">
+    <div class="card">
+      <h2>關於我們</h2>
+      <p class="sub">點擊卡片或標題，即可進入閱讀全文。</p>
+      <div class="posts" id="postList"></div>
+    </div>
+  </section>
+
+
+  <!-- 最后一个板块：扫码联系交流 -->
+  <section id="contact">
+    <div class="card">
+      <h2>社群交流</h2>
+      <p class="sub">掃一掃加入社群，一起交流 AIOTS 與 AIOT 的長期建設。點擊圖片可放大。</p>
+      <div class="grid">
+
+        <div class="item">
+          <div class="pic"><img src="assets/1.png" alt="Mina 全球聯盟社區二維碼"></div>
+          <div class="text">
+            <h3>Mina 全球社群</h3>
+            <p>Mina部落ID：90000000148</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="pic"><img src="assets/2.png" alt="Telegram 社群二維碼"></div>
+          <div class="text">
+            <h3>Telegram</h3>
+            <p>@OF1JFHTLM082NJU1</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="pic"><img src="assets/4.jpg" alt="微信公眾號二維碼"></div>
+          <div class="text">
+            <h3>QQ社群:1132702009</h3>
+            <p>QQ，讓交流輕鬆發生</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="pic"><img src="assets/3.jpg" alt="微信公眾號二維碼"></div>
+          <div class="text">
+            <h3>微信公眾號：AIOT共识研究圆</h3>
+            <p>關注公眾號，獲取更多資訊</p>
+          </div>
+        </div>
+
+      </div>
+      <p style="margin-top:16px;font-size:13px;color:var(--ink-3);">欢迎交流</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== 文章详情视图 ===== -->
+<main class="wrap" id="viewArticle" hidden>
+  <div class="card article">
+    <a class="back" href="#/" id="backTop">← 返回首頁</a>
+    <div class="post-meta">
+      <span class="tag" id="artTag"></span>
+    </div>
+    <h1 id="artTitle"></h1>
+    <div class="art-body" id="artBody"></div>
+    <div class="art-foot">
+      <a class="back" href="#/" style="margin:0;">← 返回首頁</a>
+    </div>
+  </div>
+</main>
+
+<footer>© 2027 · AIOTS · 小麒</footer>
+
+<!-- 图片放大层 -->
+<div class="lightbox" id="lightbox"><img src="assets/1.png" alt="放大預覽"></div>
+
+<script>
+/* ===== 文章数据：在这里增删文章 ===== */
+const POSTS = [
+  {
+    id: 1,
+    tag: "社群簡介",
+    title: "認識 AIOTS：全球社區聯盟在做什麼",
+    excerpt: "智能時代的算力、存儲與智能物聯，需要一個共同的共識基礎。AIOTS 全球社區聯盟因此發起，專注共識賦能 AIOT 的長期建設。",
+    body: `
+      <p>從大模型、機器人，到無人低空與智能物聯，走向全球化的智能時代，背後都繞不開兩件基礎設施：<strong>算力</strong>與<strong>存儲</strong>。基礎設施越往下走，越需要一個各方都認可的共識層來承接。</p>
+      <p>AIOTS 全球社區聯盟正是由此共同發起：專注共識賦能 AIOT 的長期建設，先把底層打實、駐牢，再往上生長應用與生態。</p>
+      <h3>我們是誰</h3>
+      <p>AIOTS 由商城生態、交易社區以及愛好交易的人士自願組成，是一個具公益性、學術性、非營利性的民間通證社群。它不屬於任何單一機構，而由參與者共同維護。</p>
+      <blockquote><p>共識不是喊出來的口號，而是長期一起做事、一起見證的結果。</p></blockquote>
+      <h3>小麒是誰</h3>
+      <p>小麒是 AIOT 智能公鏈的吉祥物，也是社群的形象入口——每一次見面、每一篇文章、每一個二維碼背後，都是同一個社區。</p>
+      <h3>歡迎加入我們一起</h3>
+      <p>不需要你先相信什麼，只需要你願意一起把 AIOT 的底層做扎實：一起把共識做實，一起把基礎設施鋪開，一起把長期主義走完。</p>
+      <p>社群的大門一直開著，掃描頁尾二維碼，就能找到我們。</p>
+    `
+  },
+  {
+    id: 2,
+    tag: "基礎設施",
+    title: "AIOT 全球智聯：讓每個家庭都成為一個算力節點",
+    excerpt: "以家庭與企業路由器為分布式算力閘道，把內容調度到離用戶最近的節點——當路由器鋪進千家萬戶，這張網絡會自然長成一條真正的公鏈。",
+    body: `
+      <p>AIOT 全球智聯由全球科技領軍企業與各國政府聯合發起，以家庭與企業路由器為分布式算力閘道，構建面向 AGI 時代的去中心化智慧基礎設施，並依託區塊鏈技術實現算力共享與可信協同。</p>
+      <blockquote><p>關鍵詞：分布式算力閘道 · 邊緣架構 · 算力共享 · 家庭節點 · 基礎設施滲透率 · 物理設備／算力網絡／可信協同</p></blockquote>
+      <h3>一、瓶頸：中心化機房正在被內容壓垮</h3>
+      <p>隨著互聯網內容的爆發式增長與持續累積，傳統中心化機房的承載能力正面臨極限考驗，電力消耗也呈指數級攀升。內容越多、越集中，傳輸路徑就越長，損耗與成本也越高。</p>
+      <h3>二、解法：把算力搬到離用戶最近的地方</h3>
+      <p>AIOT 路由器採用分布式邊緣架構，把內容調度至離用戶最近的節點，大幅縮短傳輸路徑，顯著降低能源消耗，同時提升內容分發效率與傳輸價值。</p>
+      <p>同樣一份內容，走的路短了，耗的電少了，到達得更快——這是邊緣架構最朴素的價值，也是它能夠規模化落地的原因。</p>
+      <h3>三、生長：路由器鋪到哪裡，公鏈就長到哪裡</h3>
+      <p>當 AIOT 的路由器鋪進千家萬戶，每一個家庭都成為一個算力節點。節點越多，網絡越密，這張網絡便會自然生長為一條真正的公鏈——不是先造一條鏈再去找場景，而是先有真實的設備與流量，鏈在生長中自然成形。</p>
+      <h3>四、關鍵：Web3 的瓶頸不是技術，是滲透率</h3>
+      <p>在 Web3 時代，最大的瓶頸從來不是技術，而是基礎設施的滲透率。技術再先進，如果只停留在少數人的圈子裡，就承載不了主流的應用與需求。</p>
+      <p>AIOT 讓區塊鏈不再只是代碼世界裡的空中樓閣，而是與現實世界的每一個家庭深度耦合。</p>
+      <h3>五、結構：一條有血有肉的公鏈</h3>
+      <ul>
+        <li><strong>底層</strong>：物理設備——家庭與企業裡的路由器，是真實存在的硬件。</li>
+        <li><strong>中間</strong>：算力網絡——被共享、被調度的算力，構成網絡的骨架。</li>
+        <li><strong>上層</strong>：可信協同——依託區塊鏈的信任機制，讓互不相識的節點能夠協作。</li>
+      </ul>
+      <p>這是 Web3 通往主流世界的橋樑，也是去中心化應用真正落地所需的基礎設施。它有血有肉：看得見的設備、跑得動的算力、靠得住的協同。</p>
+    `
+  },
+];
+
+/* ===== 渲染文章列表 ===== */
+const postList = document.getElementById('postList');
+POSTS.forEach(function (p) {
+  const a = document.createElement('a');
+  a.className = 'post';
+  a.href = '#/post/' + p.id;
+  a.innerHTML =
+    '<div class="post-meta"><span class="tag">' + p.tag + '</span></div>' +
+    '<h3>' + p.title + '</h3>' +
+    '<p>' + p.excerpt + '</p>' +
+    '<span class="more">閱讀全文 →</span>';
+  postList.appendChild(a);
+});
+
+/* ===== 路由：首页 / 文章详情 ===== */
+const viewHome = document.getElementById('viewHome');
+const viewArticle = document.getElementById('viewArticle');
+const artTitle = document.getElementById('artTitle');
+const artTag = document.getElementById('artTag');
+const artBody = document.getElementById('artBody');
+const baseTitle = 'AIOTS小麒';
+
+function showHome() {
+  viewArticle.hidden = true;
+  viewHome.hidden = false;
+  document.title = baseTitle;
+  window.scrollTo({ top: 0 });
+}
+
+function showArticle(id) {
+  const post = POSTS.find(function (p) { return String(p.id) === String(id); });
+  if (!post) { showHome(); return; }
+  artTag.textContent = post.tag;
+  artTitle.textContent = post.title;
+  artBody.innerHTML = post.body;
+  viewHome.hidden = true;
+  viewArticle.hidden = false;
+  document.title = post.title + ' · ' + baseTitle;
+  window.scrollTo({ top: 0 });
+}
+
+function route() {
+  const m = location.hash.match(/^#\/post\/(\d+)/);
+  if (m) { showArticle(m[1]); } else { showHome(); }
+}
+window.addEventListener('hashchange', route);
+route();
+
+/* ===== 二维码点击放大 ===== */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox.querySelector('img');
+document.querySelectorAll('.item .pic img').forEach(function (img) {
+  img.parentElement.addEventListener('click', function () {
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.classList.add('on');
+  });
+});
+lightbox.addEventListener('click', function () {
+  lightbox.classList.remove('on');
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    lightbox.classList.remove('on');
+  }
+});
+</script>
+
+</body>
+</html>
