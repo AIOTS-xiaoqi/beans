@@ -285,6 +285,34 @@
     border-top:1px solid var(--line);
   }
 
+  /* ===== 右下角白皮书按钮 ===== */
+  .pdf-fab{
+    position:fixed;
+    right:26px;
+    bottom:26px;
+    z-index:60;
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:12px 20px 12px 17px;
+    border-radius:999px;
+    background:linear-gradient(135deg,#2f4fd8 0%,#5b8bf5 100%);
+    color:#fff;
+    font-size:14px;
+    font-weight:500;
+    line-height:1;
+    text-decoration:none;
+    letter-spacing:.02em;
+    box-shadow:0 10px 26px rgba(47,79,216,.34);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .pdf-fab:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 34px rgba(47,79,216,.45);
+    color:#fff;
+  }
+  .pdf-fab svg{width:17px;height:17px;flex:0 0 auto;}
+
   /* ===== 页脚 ===== */
   footer{
     text-align:center;
@@ -303,6 +331,8 @@
     .item .pic{height:250px;}
     .article{padding:26px 20px 30px;}
     .post{padding:16px 16px;}
+    .pdf-fab{right:14px;bottom:14px;padding:10px 15px 10px 13px;font-size:13px;}
+    .pdf-fab svg{width:15px;height:15px;}
   }
 </style>
 </head>
@@ -408,6 +438,17 @@
 
 <!-- 图片放大层 -->
 <div class="lightbox" id="lightbox"><img src="assets/1.png" alt="放大預覽"></div>
+
+<!-- ===== 右下角：白皮書按钮 ===== -->
+<a class="pdf-fab" href="assets/whitepaper-2027.pdf" target="_blank" rel="noopener" title="查看 AIOTS 小麒白皮書 2027（v1.0）">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+    <path d="M14 2v6h6"></path>
+    <path d="M9 15h6"></path>
+    <path d="M9 11h3"></path>
+  </svg>
+  查看白皮書
+</a>
 
 <script>
 /* ===== 文章数据：在这里增删文章 ===== */
